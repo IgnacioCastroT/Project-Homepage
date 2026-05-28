@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Ignacio Castro — Full Stack Developer specializing in modern web experiences.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap"
+        rel="stylesheet">
+    <title>Ignacio Castro | Full Stack Developer</title>
+</head>
+
+<body>
+
+    <!-- Background Glow Blobs -->
+    <div class="background-glows">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-cyan"></div>
+        <div class="blob blob-pink"></div>
+        <div class="blob blob-orange"></div>
+    </div>
+
+    <!-- NAV -->
+    <header class="site-header">
+        <nav class="site-nav">
+            <a href="#about" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-name">Ignacio Castro</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#projects" class="nav-item">Projects</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+                <li><a href="https://github.com/ignaciocastrot" class="nav-cta" target="_blank"
+                        rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+
+            <button class="hamburger-menu" id="menuToggle" aria-label="Open menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <div class="drawer-header">
+                <span class="drawer-title">Menu</span>
+                <button class="close-drawer" id="closeDrawer">&times;</button>
+            </div>
+            <ul class="drawer-links">
+                <li><a href="#about" class="drawer-link">About</a></li>
+                <li><a href="#projects" class="drawer-link">Projects</a></li>
+                <li><a href="#contact" class="drawer-link">Contact</a></li>
+            </ul>
+        </div>
+        <div class="drawer-overlay" id="drawerOverlay"></div>
+    </header>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const closeDrawer = document.getElementById('closeDrawer');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+        function toggleMenu() {
+            mobileDrawer.classList.toggle('open');
+            drawerOverlay.classList.toggle('open');
+        }
+        menuToggle.addEventListener('click', toggleMenu);
+        closeDrawer.addEventListener('click', toggleMenu);
+        drawerOverlay.addEventListener('click', toggleMenu);
+        drawerLinks.forEach(l => l.addEventListener('click', toggleMenu));
+    </script>
+
+    <!-- HERO -->
+    <section class="hero-section" id="about">
+        <div class="hero-container">
+            <div class="hero-text-block">
+                <span class="tech-sub">// FULL STACK DEVELOPER</span>
+                <h1 class="main-title">
+                    IGNACIO<br>
+                    <span class="accent-glow">CASTRO</span>
+                </h1>
+                <p class="hero-desc">
+                    I build scalable, beautiful web products — from pixel-perfect interfaces to resilient backend
+                    systems.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn btn-primary">View Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact me</a>
+                </div>
+            </div>
+
+            <div class="hero-graphic-block">
+                <img src="assets/profile.png" alt="Ignacio Castro" class="profile-img-bw">
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS — Grid Cards -->
+    <main class="projects-section" id="projects">
+        <div class="section-header">
+            <span class="tech-sub">// SELECTED WORK</span>
+            <h2 class="section-title">Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets/Library.png" alt="Cyber Grid System"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">01</span>
+                    <h3 class="proj-title">Library System</h3>
+                    <p class="proj-desc">Web platform for managing books, loans and user records. Includes real-time
+                        availability tracking, search filters and an intuitive dashboard for librarians and students.
+                    </p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Project-Library" target="_blank"
+                                class="proj-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Project-Library/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets\dashboard.png" alt="Synthwave Dashboard"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">02</span>
+                    <h3 class="proj-title">AdminDashboard</h3>
+                    <p class="proj-desc">SaaS admin panel with animated charts, dark-mode-first design system, and
+                        granular role-based access control across distributed teams.</p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Project-Admin-Dashboard" target="_blank"
+                                class="proj-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Project-Admin-Dashboard/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets\Battleship.png" alt="Matrix Console"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">03</span>
+                    <h3 class="proj-title">Battleship Game</h3>
+                    <p class="proj-desc">Classic naval combat game with AI opponent and real-time multiplayer
+                        functionality.</p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Project-Battleship" target="_blank"
+                                class="proj-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Project-Battleship/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets\weather-app.png" alt="Vaporwave API"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">04</span>
+                    <h3 class="proj-title">Vaporwave API</h3>
+                    <p class="proj-desc">RESTful API for fetching and manipulating vaporwave-themed data with real-time
+                        updates and comprehensive documentation.</p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Weather-App" target="_blank" class="proj-link"
+                                aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Weather-App/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets\todo-list.png" alt="Outrun Engine"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">05</span>
+                    <h3 class="proj-title">To-do List App</h3>
+                    <p class="proj-desc">Simple and efficient to-do list application with a clean UI and smooth user
+                        experience.</p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">HTML</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Project-Todo-List-solutions" target="_blank"
+                                class="proj-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Project-Todo-List-solutions/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="proj-img-wrap">
+                    <img src="assets\restaurant.png" alt="Cyberpunk Interface"
+                        onerror="this.parentElement.innerHTML='<div class=\'proj-img-placeholder\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'1\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><path d=\'M3 9h18M9 21V9\'/></svg><span>YOUR IMAGE</span></div>'">
+                </div>
+                <div class="proj-card-body">
+                    <span class="proj-index">06</span>
+                    <h3 class="proj-title">Restaurant Page</h3>
+                    <p class="proj-desc">A responsive restaurant website with an attractive design and easy navigation.
+                    </p>
+                    <div class="proj-card-footer">
+                        <div class="proj-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <div class="proj-actions">
+                            <a href="https://github.com/IgnacioCastroT/Project-Restaurant-Page" target="_blank"
+                                class="proj-link" aria-label="GitHub">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                </svg>
+                            </a>
+                            <a href="https://ignaciocastrot.github.io/Project-Restaurant-Page/" target="_blank"
+                                class="proj-link-arrow" aria-label="Live Demo">&#x2197;</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- CONTACT -->
+    <footer class="contact-section" id="contact">
+
+        <div class="contact-wrap">
+
+            <!-- izquierda -->
+            <div class="contact-hero">
+                <span class="tech-sub">// ESTABLISH_LINK</span>
+
+                <h2 class="contact-title">
+                    Let’s build<br>
+                    something <span class="accent-glow">great.</span>
+                </h2>
+
+                <p class="contact-sub">
+                    I build clean and scalable digital experiences —
+                    from frontend interfaces to backend systems.
+                </p>
+            </div>
+
+            <!-- centro -->
+            <div class="contact-grid">
+
+                <a class="contact-item" href="mailto:ignaciocastro@email.com">
+                    <span class="contact-item-label">EMAIL</span>
+                    <span class="contact-item-value">
+                        Ignacio@email.com
+                    </span>
+                </a>
+
+                <a class="contact-item" href="tel:+56900000000">
+                    <span class="contact-item-label">PHONE</span>
+                    <span class="contact-item-value">
+                        +56 9 0000 0000
+                    </span>
+                </a>
+
+                <div class="contact-item">
+                    <span class="contact-item-label">LOCATION</span>
+                    <span class="contact-item-value">
+                        From Some · Country
+                    </span>
+                </div>
+
+                <div class="contact-item">
+                    <span class="contact-item-label">FREELANCE</span>
+                    <span class="contact-item-value">
+                        Open for new projects
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- derecha -->
+            <div class="contact-card">
+
+                <p class="contact-card-small">
+                    Let’s turn ideas into products.
+                </p>
+
+                <a class="contact-btn" href="mailto:ignaciocastro@email.com">
+                    Say hello →
+                </a>
+
+            </div>
+        </div>
+
+        <!-- bottom -->
+        <div class="contact-bottom">
+
+            <div class="social-btns">
+
+                <a href="https://github.com/tuusuario" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+
+                    <!-- GitHub icon -->
+                    <svg class="icon-social" viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12
+                    c0 5.08 3.29 9.38 7.86 10.9
+                    .58.1.79-.25.79-.56
+                    0-.27-.01-1.16-.02-2.1
+                    -3.2.7-3.88-1.36-3.88-1.36
+                    -.53-1.34-1.29-1.7-1.29-1.7
+                    -1.06-.73.08-.72.08-.72
+                    1.17.08 1.79 1.2 1.79 1.2
+                    1.04 1.77 2.72 1.26 3.38.96
+                    .1-.76.41-1.26.74-1.55
+                    -2.55-.29-5.24-1.27-5.24-5.67
+                    0-1.25.45-2.27 1.18-3.07
+                    -.12-.29-.51-1.47.11-3.05
+                    0 0 .97-.31 3.18 1.17
+                    .92-.25 1.9-.37 2.88-.38
+                    .98.01 1.96.13 2.88.38
+                    2.21-1.48 3.18-1.17 3.18-1.17
+                    .62 1.58.23 2.76.11 3.05
+                    .74.8 1.18 1.82 1.18 3.07
+                    0 4.41-2.69 5.38-5.26 5.66
+                    .42.36.79 1.06.79 2.15
+                    0 1.55-.01 2.8-.01 3.18
+                    0 .31.21.67.8.56
+                    A11.51 11.51 0 0 0 23.5 12
+                    C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+
+                </a>
+
+                <a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">
+
+                    <!-- LinkedIn icon -->
+                    <svg class="icon-social" viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5
+                    2.5 2.5 0 0 1 0-5ZM3
+                    9h4v12H3Zm7 0h3.8v1.7h.05
+                    c.53-1 1.82-2.05 3.75-2.05
+                    4 0 4.74 2.63 4.74 6.05V21h-4v-5.4
+                    c0-1.28-.02-2.93-1.78-2.93
+                    -1.79 0-2.06 1.4-2.06 2.84V21h-4Z" />
+                    </svg>
+
+    
+                </a>
+
+            </div>
+    </footer>
+
+</body>
+
+</html>
